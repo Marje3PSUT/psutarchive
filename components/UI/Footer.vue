@@ -41,7 +41,7 @@ const { siteLinks, socialLinks, sponsorLinks } = useLinks();
         <Icon :name="link.icon as string" size="24" />
       </nuxt-link>
     </nav>
-    <div class="flex flex-col justify-center items-center">
+    <div v-if="sponsorLinks.length" class="flex flex-col justify-center items-center">
       <div class="text-lg font-bold">
         {{ $t('footer.sponsors.title') }}
       </div>

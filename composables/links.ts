@@ -64,16 +64,7 @@ export const useLinks = () => {
     },
   ]);
 
-  const sponsorLinks = ref<Link[]>([
-    {
-      name: 'Black Mamba',
-      url: 'https://www.instagram.com/blackmamba.jo/',
-      external: true,
-      logoUrl(theme: 'light' | 'dark'): string {
-        return theme === 'dark' ? '/sponsors/blackmamba/white.png' : '/sponsors/blackmamba/black.png';
-      },
-    },
-  ]);
+  const sponsorLinks = ref<Link[]>([]);
 
   return {
     socialLinks,
