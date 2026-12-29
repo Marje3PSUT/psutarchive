@@ -1,56 +1,46 @@
 <script lang="ts" setup>
-const props = defineProps({
-  data: {
-    type: Object as PropType<AnnouncementAttributes>,
+defineProps({
+  /** Accessible name of the announcement region */
+  label: {
+    type: String,
     required: true,
   },
-  shown: {
-    type: Boolean,
-    default: true,
-  },
-  id: {
-    type: Number,
+  message: {
+    type: String,
     required: true,
+  },
+  icon: {
+    type: String,
+    default: 'ion:speakerphone',
+  },
+  link: {
+    type: String,
+    default: '',
+  },
+  linkText: {
+    type: String,
+    default: '',
   },
 });
 
-const { locale } = useI18n();
-const open = ref(props.shown);
-const expanded = ref(false);
-
-const hide = () => {
-  open.value = false;
-  const { addItem } = useAnnouncements();
-  addItem(props.id);
-};
+defineEmits(['close']);
 </script>
 
 <template>
-  <div v-if="open" class="announcement-container" :class="{ 'flex-wrap': expanded }">
-    <Icon name="ion:speakerphone" size="24" class="min-w-[24px]" />
-    <!-- title -->
-    <span class="font-bold capitalize cursor-default" @click="expanded = !expanded">
-      {{ locale === 'en' ? data.title : data.title_ar }}
-    </span>
-    <!-- description -->
-    <span
-      v-if="data.description || data.description_ar"
-      class="line-clamp-3 cursor-default"
-      :class="{ 'w-full': expanded }"
-      :title="locale === 'en' ? data.description : data.description_ar"
-      @click="expanded = !expanded"
-    >
-      {{ locale === 'en' ? data.description : data.description_ar }}
-    </span>
-    <!-- link -->
-    <a v-if="data.link" :href="data.link" class="btn btn-circle" target="_blank">
-      <Icon name="ion:open-outline" size="24" class="min-w-[24px]" />
-    </a>
+  <section class="announcement-container" :aria-label="label">
+    <Icon :name="icon" size="24" class="min-w-[24px]" />
+    <p class="text-sm">
+      {{ message }}
+      <a v-if="link" :href="link" target="_blank" rel="noopener" class="link font-bold">
+        {{ linkText }}
+        <span class="sr-only">{{ $t('support.new-tab') }}</span>
+      </a>
+    </p>
     <!-- close -->
-    <button title="Hide announcement." class="btn btn-circle ms-auto" @click="hide()">
+    <button type="button" :aria-label="$t('support.close')" class="btn btn-circle ms-auto" @click="$emit('close')">
       <Icon name="ion:close" />
     </button>
-  </div>
+  </section>
 </template>
 
 <style lang="postcss" scoped>

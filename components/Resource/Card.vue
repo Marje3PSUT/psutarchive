@@ -20,6 +20,7 @@ const props = defineProps({
 const runtimeConfig = useRuntimeConfig();
 const { locale } = useI18n();
 const route = useRoute();
+const { showDownloadToast } = useSupport();
 
 const loading = ref(false);
 
@@ -120,6 +121,7 @@ onMounted(() => {
           :data-tip="$t('material.download', filesCount)"
           :href="filesCount > 1 ? getBundleFileUrl(props.resourceId) : getFileUrl(filesList[0]) + '?download'"
           target="_blank"
+          @click="showDownloadToast"
         >
           <Icon name="ion:md-download" size="32" class="cursor-pointer hover:text-accent transition-[200ms]" />
         </a>
@@ -139,6 +141,7 @@ onMounted(() => {
           target="_blank"
           class="res-open tooltip tooltip-accent"
           :data-tip="$t('material.open')"
+          @click="showDownloadToast"
         >
           <Icon name="ion:md-open" size="32" class="cursor-pointer hover:text-accent transition-[200ms]" />
         </a>
@@ -201,10 +204,15 @@ onMounted(() => {
               {{ (parseInt(file.filesize) / 2 ** 20).toFixed(2) }}
               {{ $t('material.megabyte') }}
             </span>
-            <a :href="getFileUrl(file)" target="_blank" :title="$t('material.open')">
+            <a :href="getFileUrl(file)" target="_blank" :title="$t('material.open')" @click="showDownloadToast">
               <Icon name="ion:md-open" size="24" class="cursor-pointer hover:text-accent transition-[200ms]" />
             </a>
-            <a aria-label="download-button" :title="$t('material.download')" :href="getFileUrl(file)">
+            <a
+              aria-label="download-button"
+              :title="$t('material.download')"
+              :href="getFileUrl(file) + '?download'"
+              @click="showDownloadToast"
+            >
               <Icon name="ion:md-download" size="24" class="cursor-pointer hover:text-accent transition-[200ms]" />
             </a>
           </div>

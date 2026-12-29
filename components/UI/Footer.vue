@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { siteLinks, socialLinks, sponsorLinks } = useLinks();
+const { getSupportUrl } = useSupport();
 </script>
 
 <template>
@@ -28,6 +29,13 @@ const { siteLinks, socialLinks, sponsorLinks } = useLinks();
         </nuxt-link>
       </template>
     </nav>
+    <div>
+      <a :href="getSupportUrl('footer')" target="_blank" rel="noopener" class="btn btn-accent btn-sm normal-case">
+        <Icon name="ion:heart" size="18" />
+        {{ $t('support.footer.link') }}
+        <span class="sr-only">{{ $t('support.new-tab') }}</span>
+      </a>
+    </div>
     <nav class="flex flex-wrap gap-4 justify-center">
       <nuxt-link
         v-for="(link, i) in socialLinks"
@@ -41,7 +49,7 @@ const { siteLinks, socialLinks, sponsorLinks } = useLinks();
         <Icon :name="link.icon as string" size="24" />
       </nuxt-link>
     </nav>
-    <div class="flex flex-col justify-center items-center">
+    <div v-if="sponsorLinks.length" class="flex flex-col justify-center items-center">
       <div class="text-lg font-bold">
         {{ $t('footer.sponsors.title') }}
       </div>

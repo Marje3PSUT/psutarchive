@@ -125,6 +125,22 @@
       "become-sponsor": "Become a sponsor"
     }
   },
+  "support": {
+    "label": "Support PSUT Archive",
+    "close": "Close",
+    "new-tab": "(opens in a new tab)",
+    "banner": {
+      "message": "PSUT Archive is free and open source. Help keep the servers running.",
+      "link": "Support us"
+    },
+    "download": {
+      "message": "Good luck on your exam! If the archive helped, you can support it on Ko-fi.",
+      "link": "Support the archive"
+    },
+    "footer": {
+      "link": "Support PSUT Archive"
+    }
+  },
   "messages": {
     "no-data": {
       "generic": "No data found",
