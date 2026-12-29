@@ -52,21 +52,5 @@ const close = () => {
   @apply rounded-b-box ltr:rounded-br-none rtl:rounded-bl-none;
   @apply shadow bg-base-100 bg-opacity-100;
   @apply border  border-t-0 border-base-100 border-opacity-50;
-  backdrop-filter: blur(15.8px);
-  -webkit-backdrop-filter: blur(15.8px);
-}
-
-/* Firefox */
-@-moz-document url-prefix() {
-  .menu {
-    @apply bg-opacity-20;
-  }
-}
-
-/* Safari */
-_::-webkit-full-page-media,
-_:future,
-:root .menu {
-  @apply bg-opacity-20;
 }
 </style>
